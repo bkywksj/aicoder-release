@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.6.3
+### 最新版本: v6.6.4
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.6.3_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.3/AICoder_6.6.3_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.6.3_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.3/AICoder_6.6.3_aarch64.dmg) |
-| macOS Intel | [AICoder_6.6.3_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.3/AICoder_6.6.3_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.3_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.3/AICoder_6.6.3_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.3_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.3/AICoder_6.6.3_amd64.AppImage) |
+| Windows x64 | [AICoder_6.6.4_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.4/AICoder_6.6.4_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.6.4_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.4/AICoder_6.6.4_aarch64.dmg) |
+| macOS Intel | [AICoder_6.6.4_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.4/AICoder_6.6.4_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.4_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.4/AICoder_6.6.4_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.4_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.4/AICoder_6.6.4_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.3_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.4_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v0.9.2
 
@@ -337,6 +337,24 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.6.4 (2026-12-03)
+
+远程 AI 操作可见可控、远程主机支持 Windows 与若干修复：
+
+**新功能**
+
+- **远程 AI 操作悬浮窗** — 远程 AI 经智码操作你的电脑时，右下角悬浮窗实时显示它正在做什么，可一键暂停并停止正在跑的命令；悬浮窗跟随主题，设置页可开关并查看完整记录
+- **远程 SSH 支持 Windows 主机** — 装了 OpenSSH 的 Windows 机器也能当远程主机：自动检测 CLI、选目录、起会话
+- **Antigravity 提前换号** — 与 Claude 一样读额度监控快照，额度快用完前预防式切换账号
+- **内置浏览器时区跟随出口** — 按页面实际出口取时区，并据此判断走不走代理
+
+**修复**
+
+- **换号后额度显示** — 自动轮换换号后，状态栏 / 仪表盘不再挂着旧账号的额度数字
+- **谷歌登录页乱弹** — agy 凭据失效后不再反复自动探测，没开 Antigravity 会话时不会冒出谷歌登录页
+- **内置浏览器 WebRTC 泄露** — 封堵 WebRTC 泄露真实地址，Claude / OpenAI 固定走代理
+- **配置补丁** — 含长尾数浮点的配置改为整份重排写回，避免补丁出错
 
 ### v6.6.3 (2026-11-27)
 
