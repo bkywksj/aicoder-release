@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.6.6
+### 最新版本: v6.6.7
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.6.6_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.6/AICoder_6.6.6_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.6.6_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.6/AICoder_6.6.6_aarch64.dmg) |
-| macOS Intel | [AICoder_6.6.6_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.6/AICoder_6.6.6_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.6_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.6/AICoder_6.6.6_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.6_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.6/AICoder_6.6.6_amd64.AppImage) |
+| Windows x64 | [AICoder_6.6.7_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.6.7_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_aarch64.dmg) |
+| macOS Intel | [AICoder_6.6.7_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.7_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.7_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.6_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.7_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v0.9.2
 
@@ -337,6 +337,28 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.6.7 (2026-12-05)
+
+选中即发给会话、配置档案禁用与远程 MCP 增强：
+
+**新功能**
+
+- **选中代码 / 文字发给会话** — 工作区里 Ctrl+I 改这段、Ctrl+U 加入引用；VS Code / IDEA 里选中代码也能发给智码指定会话；任意软件里用全局快捷键或划词按钮发
+- **配置档案禁用** — 设置页可禁用某个档案，底部快切、额度监控、轮换界面跟着隐藏
+- **网页版对话存到智码** — 远程网页对话可「存到智码」，之后在本机 --resume 接着聊
+- **未勾选转接的本机 MCP 弹窗询问** — 远程调用没开转接的本机 MCP 时弹窗让你决定，不再直接拒绝
+
+**改进**
+
+- **远程转接带上使用说明** — 转接本机 MCP 时附上它自己的使用说明和用户规则的其余章节，远程 AI 更会挑对工具
+- **工作区内置编辑器** — .env.local / .env.template 等更多文本文件可直接打开编辑
+
+**问题修复**
+
+- **Antigravity 长回答被截断** — 对话历史还原 agy 截掉的长回答正文
+- **Codex 大会话恢复** — 超时后转后台继续等，不再反复重启杀掉读取
+- **快捷工具条闪框** — 打开远程快捷工具条时不再先闪一块深色大框
 
 ### v6.6.6 (2026-12-04)
 
