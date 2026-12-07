@@ -1,44 +1,44 @@
 {
-  "version": "6.6.7",
-  "notes": "选中即发给会话、配置档案禁用与远程 MCP 增强\n\n- 选中代码 / 文字直接发给指定会话：工作区 Ctrl+I / Ctrl+U，VS Code / IDEA，任意软件全局快捷键或划词按钮\n- 配置档案支持禁用，快切、额度、轮换界面跟随\n- 网页版对话可「存到智码」并接着聊；未勾选转接的本机 MCP 被调用时弹窗询问\n- 工作区内置编辑器可打开 .env.local 等更多文本文件\n- 修复 Antigravity 长回答被截断、Codex 大会话恢复反复重启、快捷工具条闪框",
-  "pub_date": "2026-12-05T06:07:12Z",
+  "version": "6.6.8",
+  "notes": "远程 MCP 少点审批，审批不再 45 秒自动拒绝\n\n新功能\n- 远程启动程序可「以后总是允许」：信任目录里的程序勾选一次，之后远程启动不再弹审批\n- 主窗口与内置浏览器右上角加「还原默认窗口大小」按钮\n\n改进\n- 远程审批改在后台等待：审批窗最多留 10 分钟，人回到电脑前点允许，远程 AI 接着就能拿到结果\n- 结束远程 AI 自己启动的程序免审批：按 PID 结束它刚启动的程序（含命令里拉起的子进程）不再弹窗\n- 同一段网页对话归到同一个远程会话，「本次对话允许」能真正沿用\n- 远程整份覆盖已有文件必须带版本号，多个会话改同一仓库时不会冲掉别人的改动\n- 远程等长任务默认一次等 50 秒，少一半空轮询\n\n问题修复\n- 按名字查 PID 的只读 wmic 查询不再被当成「按进程名结束进程」拦下",
+  "pub_date": "2026-12-07T03:51:57Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.7/AICoder_6.6.7_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSTdQMHNENmtId0hVdnkvZ24vR3FLdmJDZmxvV0UzUTlDancvZUhlNWNZM2NqNDdNMXlLT1ZaREhURXZ1RWxCTkUweHhNaGVBaCt3SWo0NGsyMlZNc3dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDQ4NjMyCWZpbGU65pm656CBIEFJQ29kZXJfNi42LjdfeDY0LXNldHVwLmV4ZQpOSzBITWRTY1YzY00vRnJmUUJUQ3Mya0kyelNnTGdYbkhwSkN4OGF0SHBYa2J4R1hqY0tnVHdvTUJsOHRXOXQ4R1dGdVRKbEVKNTVqUnJQVjZPQTJDUT09Cg=="
+      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.8/AICoder_6.6.8_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSTBZV0c5aGxsbVcxR1lrcXJoZ2FJc2d3RDY5TDhBNTJ0L1VNb3c4SEdON1E3Qnc2alF0bVVxcExCK005VUdhT2lEZHdPdUJrd2Y2QXQ2d0NCamNJb0FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjEzODEzCWZpbGU65pm656CBIEFJQ29kZXJfNi42LjhfeDY0LXNldHVwLmV4ZQpnaW55MTFCaWV4dklKd2d0K0lTRDU4TE0rUW5YcWpneTJwYjZBVE91OVJiUzZFZ3hEZ1NZd09KMkZacHFvd3YySnFGNHlUMTdlZlJ4YVkxVUtoa1ZCUT09Cg=="
     },
     "darwin-aarch64": {
-      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.7/AICoder_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSTBTL2haN3I3Z3orYXowZE90NHk0OFRkekJNdW9ETDBZTVozU0V2K2RjUjlkYm5WYjdVZFZWR3dMVUpnZTNtejUzM3hsZm1NU1hlTmFyVC9QNVNHcXdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDUwNDA2CWZpbGU65pm656CBIEFJQ29kZXIuYXBwLnRhci5negp1c2dRMk9UbkpGTFJxc2d2RDRUQlZZZElzU1lpV3U0YmM1LzZoc2xqYkxlOFJYbmw2aW9WZkFZdjhyM0VsbjVnZlQ5T2QvUUoxclJqMWhpd3NqbFZCUT09Cg=="
+      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.8/AICoder_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSTJDK0M3cm5VcThZZFVMaHpQM1pXMjVPMGY3UHcrbXRCbDdTOUF1WWczVXUxaGVxdnRVWklZQmk1Z2MyUzBYL2RSWTRsaFIxa0MvbmFESk9GbndNMUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjE0Nzc3CWZpbGU65pm656CBIEFJQ29kZXIuYXBwLnRhci5negp5WG85Wm5kWXlLZkhUbCtWNkUwekl0VTFLaG9lYlBWVTllRERGMVBZcUI5aFRIeE1DQ0ZiSzhCaXd6YnNXNXMwSDhKeVBJRVVkLy9SRW5KdnNBVmlDZz09Cg=="
     },
     "darwin-x86_64": {
-      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.7/AICoder_x64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSXgvV1BiTjl6Z0VZWVhkeFpWd3lxM2FHcFdCbWhKUTVsN2tydVVjYi9HUmRLT1N4VWZ3SW94dlIyNzJTOTY2MEtJTm5ZSzlqaEFJUURIT25YVHozRVFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDQ5OTAxCWZpbGU65pm656CBIEFJQ29kZXIuYXBwLnRhci5negphREdxM3h1YUpyMUsvV3I5NnFKdTFuQWc2Tng1T21JL1EzZnpuUG9zL3Npa2FvUXhka210MStqdHZSTWpDTk8vdDd0cHUyb0V0dlZOZ0NodFpzTDlEdz09Cg=="
+      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.8/AICoder_x64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSTRGd09EZFl2aWcvN2pvUXhxWkU3eHVpc3B2YzFQTStoRmlmcmN3Q2VGT2dKQStEVW5TS0VUekx1bFBZU0NzZ1RnL0xzUWtvckRiZ1pwby80RnlWYmd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjE0MzY4CWZpbGU65pm656CBIEFJQ29kZXIuYXBwLnRhci5negp0KzI0a2lOY1FRdTQySncwOWs5djhnRGNqMklzNmNET2E5VXIxTS95UG5nWkE0UldZb3BXSWRwRzlPRFZ3UVJCU3pqTkdsaEJralo0Z1NpbExEN1hDdz09Cg=="
     },
     "linux-x86_64": {
-      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.7/AICoder_6.6.7_amd64.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSTFJajdud1Noa1pqU0EvaDZZVnV3WHpiSEppbUVMdUlWdXhpK3AwK3RaaGtPbDI2R21kb25WM0dBSi81RUdlMzY0UGhibG5uMVNXYkZObk8wSHBOV1FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDQ4NjcxCWZpbGU6QUlDb2Rlcl82LjYuN19hbWQ2NC5BcHBJbWFnZQpyVXlpUmh0dEp3eWNjZnFhOHdyVWRYWUhJMTZIdzM2MjRPd2x1dzFuMHVEbE81VHg1WjBtcnNZZE9HRDc0bk9na0FLMEpoajNxQkRWUjE0SFJFYjFDdz09Cg=="
+      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.8/AICoder_6.6.8_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSXlhNDYreERsUjN3Qk8vYWU5SU5GK3V3K2gzZ3pVaDB5V3NrVE80eXJiUlBGdHFGSVQ4RGZlTmpaa2svZGo5SmdJeDg2VHp5OHhaaUpIYnpPNGRERlFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjEzNTgzCWZpbGU6QUlDb2Rlcl82LjYuOF9hbWQ2NC5BcHBJbWFnZQpxWllrWDZwR20zSlQ1d28zL0RPMlhQYTlLT2s1WEpkUzJTZCt5UzA3VEQ2S1FSbHpBK20xQVY3SGNTRFZ6ZmRhWHRlWFVBZTB0WW52eFBwaU9jZHpEQT09Cg=="
     },
     "linux-x86_64-deb": {
-      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.7/AICoder_6.6.7_amd64.deb",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSXdFQ2tqcm1qNklWbGdWWU0vT0JVNytOYngzQStLTklDUkcwbVUxU0drZVE3YnkzUDFKRnpvM2tvdGV5UEVNVmIvQUl1eEM5TEFIK1hZWkdCd0lVZWcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDQ4NjI3CWZpbGU6QUlDb2Rlcl82LjYuN19hbWQ2NC5kZWIKZGR6c2gwc1lsY3NKUTBSeWE4LzhrVUVQNmhPRmxXbzJhWE1KcUNLeGErbGJudkVsbWFmeVNwZXJwaTVSN1Zoczl0TG5WMVBxb1ptdHVFZWNNdzFZREE9PQo="
+      "url": "https://github.com/bkywksj/aicoder-release/releases/download/v6.6.8/AICoder_6.6.8_amd64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRa1dqU1V1T0RmSXloZkViUWtoOFJXU1N3S1BxSkgrdU5wcWViUFNpWFJBRjZGUk9kUU4zWUhTWG5BZ2xjeTUwc1VCdDdodkt2V1VoTEYydzU1ZTYxMDRzN0YrTDlWU2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjEzNTM3CWZpbGU6QUlDb2Rlcl82LjYuOF9hbWQ2NC5kZWIKcFRQYlFPTmMxUldtcVJ3c0dzVlFDNkVCTjBkZ0VQS3BKRmtpei9iWm1RY05mZXZqRVlHb2ZDRzhCMkVzZGRaY2xnRjRWUXpTdjVIcDdvQmZ6QVM0RGc9PQo="
     }
   },
   "mirrors": {
     "windows-x86_64": [
-      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_x64-setup.exe"
+      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_x64-setup.exe"
     ],
     "darwin-aarch64": [
-      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_aarch64.app.tar.gz"
+      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_aarch64.app.tar.gz"
     ],
     "darwin-x86_64": [
-      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_x64.app.tar.gz"
+      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_x64.app.tar.gz"
     ],
     "linux-x86_64": [
-      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_amd64.AppImage"
+      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_amd64.AppImage"
     ],
     "linux-x86_64-deb": [
-      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_amd64.deb"
+      "https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_amd64.deb"
     ]
   }
 }

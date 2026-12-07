@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.6.7
+### 最新版本: v6.6.8
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.6.7_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.6.7_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_aarch64.dmg) |
-| macOS Intel | [AICoder_6.6.7_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.7_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.7_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.7/AICoder_6.6.7_amd64.AppImage) |
+| Windows x64 | [AICoder_6.6.8_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.6.8_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_aarch64.dmg) |
+| macOS Intel | [AICoder_6.6.8_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.8_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.8_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.7_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.8_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v0.9.2
 
@@ -337,6 +337,27 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.6.8 (2026-12-07)
+
+远程 MCP 少点审批，审批不再 45 秒自动拒绝：
+
+**新功能**
+
+- **远程启动程序可「以后总是允许」** — 信任目录里的程序勾选一次，之后远程启动不再弹审批
+- **还原默认窗口大小** — 主窗口与内置浏览器右上角加一键还原按钮
+
+**改进**
+
+- **远程审批改在后台等待** — 审批窗最多留 10 分钟，人回到电脑前点允许，远程 AI 接着就能拿到结果
+- **结束远程 AI 自己启动的程序免审批** — 按 PID 结束它刚启动的程序（含命令里拉起的子进程）不再弹窗
+- **远程会话归组正确** — 同一段网页对话归到同一个会话，「本次对话允许」能真正沿用
+- **多会话改同一仓库更安全** — 远程整份覆盖已有文件必须带版本号，不会冲掉别人的改动
+- **等长任务更省** — 远程等任务结果默认一次等 50 秒，少一半空轮询
+
+**问题修复**
+
+- **只读 wmic 查询被误拦** — 按名字查 PID 的只读查询不再被当成「按进程名结束进程」
 
 ### v6.6.7 (2026-12-05)
 
