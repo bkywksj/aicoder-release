@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.6.9
+### 最新版本: v6.7.0
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.6.9_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.6.9_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_aarch64.dmg) |
-| macOS Intel | [AICoder_6.6.9_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.9_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.9_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_amd64.AppImage) |
+| Windows x64 | [AICoder_6.7.0_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.0/AICoder_6.7.0_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.7.0_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.0/AICoder_6.7.0_aarch64.dmg) |
+| macOS Intel | [AICoder_6.7.0_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.0/AICoder_6.7.0_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.0_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.0/AICoder_6.7.0_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.0_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.0/AICoder_6.7.0_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.9_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.0_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v0.9.2
 
@@ -337,6 +337,20 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.7.0 (2026-12-08)
+
+修复内置浏览器打不开，记忆可从 Claude Code 导入：
+
+**问题修复**
+
+- **内置浏览器打开网页就崩溃** — 6.6.9 为了微信快捷登录，在每次导航前预先放行「本地网络访问」权限，新版 WebView2 上这一步会让浏览器进程崩溃，表现为一直停在空白页、自动化端口连不上（多开实例尤其明显）。现已去掉预放行，网页真发起本地网络请求时仍会自动允许
+- **浏览器窗口打开在正确的屏幕** — 首次打开时按主窗口所在的显示器摆放并限制在该屏内，副屏上的实例不再把浏览器开到主屏、尺寸也不再超出屏幕
+- **关掉的会话不再复活** — 关 tab 立即保存，全部关掉也会写空快照；恢复途中关掉的会话不会被收尾的焦点切换重新打开
+
+**新功能**
+
+- **从 Claude Code 导入记忆** — 把 Claude Code 里已有的记忆导入记忆中枢；收件箱新增「全部采纳 / 全部不要」
 
 ### v6.6.9 (2026-12-08)
 
