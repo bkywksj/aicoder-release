@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.6.8
+### 最新版本: v6.6.9
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.6.8_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.6.8_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_aarch64.dmg) |
-| macOS Intel | [AICoder_6.6.8_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.8_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.8_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.8/AICoder_6.6.8_amd64.AppImage) |
+| Windows x64 | [AICoder_6.6.9_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.6.9_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_aarch64.dmg) |
+| macOS Intel | [AICoder_6.6.9_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.6.9_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.6.9_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.6.9/AICoder_6.6.9_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.8_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.6.9_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v0.9.2
 
@@ -337,6 +337,32 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.6.9 (2026-12-08)
+
+记忆中枢上线：说一次，到哪个 AI 都记得：
+
+**新功能**
+
+- **记忆中枢** — 档案（你的习惯、环境、偏好）/ 项目卡片 / 经验三层；在智码里开 Claude 会话自动带上，其它 AI 通过智码 MCP 按需读取，全部存在本机
+- **说「记住」当场存** — 说「记住 / 以后都 / 别再」时 AI 立刻记下；会话结束先本地粗判，你点了才调模型提炼，不白花 token
+- **待办 + 到点提醒** — 待办挂在项目 / 主题下，可设提醒时间，到点弹系统通知，支持稍后提醒和标完成；记忆页新增「待办」栏目
+- **AI 整理记忆** — 删过期、并重复、改过时、补新结论，可选本机 CLI / 连智码的 AI / 复制提示词三种方式，勾选确认后才生效
+- **记忆网盘同步** — 走 WebDAV 或同步文件夹，多台电脑和网页 AI 共用同一份记忆
+- **编排看板按目录查看** — 协同编排按目录统一查看，侧边栏加目录入口
+
+**改进**
+
+- **记忆变了会提醒** — 每条记忆和待办带版本号，AI 读过后内容变了会收到提醒，改动时版本对不上会拒绝覆盖
+- **「启用记忆」总开关** — 设置里可一键关闭，数据保留，重新打开即恢复
+- **记忆 MCP 工具合成一个门面** — 少占上下文；没有项目时 AI 也能看到项目 / 主题目录
+- **远程转接 sigil 更灵活** — 未列出的能力按原名照样可调
+
+**问题修复**
+
+- **快捷工具条拖动黑框** — 拖动时不再显示整窗大小的黑框
+- **切换终端 / 聊天丢模型** — 不再丢会话模型和 /model 热切的模型
+- **内置浏览器微信快捷登录卡住** — 自动放行「本地网络访问」权限
 
 ### v6.6.8 (2026-12-07)
 
