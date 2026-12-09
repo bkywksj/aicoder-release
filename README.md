@@ -85,17 +85,17 @@
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
 > 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.0_amd64.deb` 自动解依赖。
 
-### 移动端伴侣 · v0.9.2
+### 移动端伴侣 · v1.0.0
 
 > Android 侧载分发，需要在系统设置中允许「未知来源安装」。iOS 暂未发布。
-> 移动端版本号与桌面端独立维护：移动端 v0.9.2。
+> 移动端版本号与桌面端独立维护：移动端 v1.0.0。
 
 | 平台 | 下载链接 | 用途 |
 |------|---------|------|
-| Android APK | [AICoder-mobile-v0.9.2.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v0.9.2/AICoder-mobile-v0.9.2.apk) | 用户直接安装 |
-| Android AAB | [AICoder-mobile-v0.9.2.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v0.9.2/AICoder-mobile-v0.9.2.aab) | Google Play 上架用（暂存档） |
+| Android APK | [AICoder-mobile-v1.0.0.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.0.0/AICoder-mobile-v1.0.0.apk) | 用户直接安装 |
+| Android AAB | [AICoder-mobile-v1.0.0.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.0.0/AICoder-mobile-v1.0.0.aab) | Google Play 上架用（暂存档） |
 
-**v0.9.2 — 额度快用完时先确认**：Claude 额度到守卫线时，新建会话、继续发消息前先问一句（需桌面端 v6.2.1）。v0.9.1 起历史为空时会说明原因，拉取失败不再清空已显示的历史；v0.9.0 起手机上看得到 Codex 的历史与工具调用过程，详见 [移动端版本历史](#移动端版本历史)。
+**v1.0.0 — 在手机上处理审批、待办和记忆**：远程 AI 要访问信任目录外的路径时手机直接弹审批；新增「待办」页，到点手机横幅提醒，可标完成、稍后提醒、新建；记忆待确认和 AI 整理建议也能在手机上处理（需桌面端 v6.7.1），详见 [移动端版本历史](#移动端版本历史)。
 
 **🔐 签名提示**：v0.3.5 之前所有版本都是 CI 临时 debug 签名，与 v0.3.6+ 的稳定 release keystore 不一致——
 **仍在 v0.1.0 ~ v0.3.5 的用户首次升级到 v0.4.0 必须卸载旧版重装一次**（一次性）；v0.3.6 及之后的用户可直接 OTA 覆盖升级，不受影响。
@@ -132,6 +132,27 @@ sudo xattr -rd com.apple.quarantine "/Applications/智码 AICoder.app"
 更新清单文件: [update.json](update.json)
 
 ## 移动端版本历史
+
+### mobile-v1.0.0 (2026-12-09)
+
+手机端跟上桌面端的审批、待办和记忆功能：
+
+**新功能**
+
+- **远程 AI 审批** — 远程 AI 要访问信任目录外的路径时，手机弹出审批层，点「允许 / 拒绝」后 AI 立刻拿到结果，审计记录带上这台手机的设备号
+- **待办页** — 底部新增「待办」页，按到期排序，可标完成、稍后提醒、新建（支持「3 小时后」这类说法）；到点手机弹横幅提醒，角标显示数量
+- **记忆待确认** — AI 记下的新记忆可在手机上采纳或不要
+- **AI 整理建议** — 合并、更新、删除建议可逐条勾选，应用前再确认一次
+- **聊天页只显示回复卡** — 不再混入终端流；支持 heng-agent 会话
+
+**问题修复**
+
+- **聊天模式会话历史为空** — 找不到会话记录文件时改读归档，手机上能看到完整历史
+- **授权「待验证」提示** — 桌面授权待验证时给出明确提示，不再当成普通错误
+
+**说明**
+
+- 需要桌面端 v6.7.1 及以上；版本号按每位满 10 进 1，0.9.2 之后直接到 1.0.0
 
 ### mobile-v0.9.2 (2026-10-08)
 
