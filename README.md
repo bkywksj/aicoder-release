@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.7.1
+### 最新版本: v6.7.2
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.7.1_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.1/AICoder_6.7.1_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.7.1_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.1/AICoder_6.7.1_aarch64.dmg) |
-| macOS Intel | [AICoder_6.7.1_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.1/AICoder_6.7.1_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.1_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.1/AICoder_6.7.1_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.1_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.1/AICoder_6.7.1_amd64.AppImage) |
+| Windows x64 | [AICoder_6.7.2_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.7.2_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_aarch64.dmg) |
+| macOS Intel | [AICoder_6.7.2_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.2_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.2_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.1_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.2_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.0.0
 
@@ -358,6 +358,29 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.7.2 (2026-12-11)
+
+监控中心上线，搜索、页签与远程悬浮窗多处打磨：
+
+**新功能**
+
+- **监控中心独立窗口** — 运行中的会话和各档案额度集中到一个独立窗口查看
+- **历史会话 + AI 整理** — 监控中心新增「历史会话」页，按天浏览近期会话、点一条直接打开；「AI 整理」概括最近在忙什么，提炼出的经验进记忆收件箱
+- **页签「稍后处理」清单** — 页签右键可先搁置，右上角「稍后处理」浮层里拖动排序、点击重新打开
+- **配了代理时禁止直连官方** — 官方登录 / 官方 API Key 不再绕过代理直连
+- **反重力工具额度** — 识别更多支持精简工具面的 MCP，并在工具数接近上限时预警
+- **MCP 推荐卡带官网地址** — 方便直接去下载
+
+**问题修复**
+
+- **全局搜索回车打不开会话** — 现在能定位到其他 CLI / 工作区的会话；侧边栏目录折叠按 CLI 分别记住，不再互相覆盖
+- **Codex 卡在「拿回写入权」** — 连不上 OpenAI 时直接提示网络问题、不再反复重试，并可查看和结束残留的 Codex 进程
+- **远程操作悬浮窗多屏飘位** — 多显示器缩放不同时位置正确、展开不越出屏幕；快捷工具条默认放在屏幕底部居中
+- **主窗口最小化时会话浏览器窗口被建成最小尺寸**
+- **托管 Node 状态检查** — 状态与自检分开超时，失败时清理 PATH 缓存
+- **测试连接** — 能识别「余额不足」与「模型名不存在」
+- **aicoder_search 英文检索词按整词匹配**
 
 ### v6.7.1 (2026-12-09)
 
