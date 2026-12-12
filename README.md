@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.7.2
+### 最新版本: v6.7.3
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,28 +74,28 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.7.2_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.7.2_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_aarch64.dmg) |
-| macOS Intel | [AICoder_6.7.2_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.2_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.2_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.2/AICoder_6.7.2_amd64.AppImage) |
+| Windows x64 | [AICoder_6.7.3_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.3/AICoder_6.7.3_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.7.3_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.3/AICoder_6.7.3_aarch64.dmg) |
+| macOS Intel | [AICoder_6.7.3_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.3/AICoder_6.7.3_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.3_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.3/AICoder_6.7.3_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.3_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.3/AICoder_6.7.3_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.2_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.3_amd64.deb` 自动解依赖。
 
-### 移动端伴侣 · v1.0.0
+### 移动端伴侣 · v1.1.0
 
 > Android 侧载分发，需要在系统设置中允许「未知来源安装」。iOS 暂未发布。
-> 移动端版本号与桌面端独立维护：移动端 v1.0.0。
+> 移动端版本号与桌面端独立维护：移动端 v1.1.0。
 
 | 平台 | 下载链接 | 用途 |
 |------|---------|------|
-| Android APK | [AICoder-mobile-v1.0.0.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.0.0/AICoder-mobile-v1.0.0.apk) | 用户直接安装 |
-| Android AAB | [AICoder-mobile-v1.0.0.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.0.0/AICoder-mobile-v1.0.0.aab) | Google Play 上架用（暂存档） |
+| Android APK | [AICoder-mobile-v1.1.0.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.1.0/AICoder-mobile-v1.1.0.apk) | 用户直接安装 |
+| Android AAB | [AICoder-mobile-v1.1.0.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.1.0/AICoder-mobile-v1.1.0.aab) | Google Play 上架用（暂存档） |
 
-**v1.0.0 — 在手机上处理审批、待办和记忆**：远程 AI 要访问信任目录外的路径时手机直接弹审批；新增「待办」页，到点手机横幅提醒，可标完成、稍后提醒、新建；记忆待确认和 AI 整理建议也能在手机上处理（需桌面端 v6.7.1），详见 [移动端版本历史](#移动端版本历史)。
+**v1.1.0 — 在手机上处理审批、待办和记忆**：远程 AI 要访问信任目录外的路径时手机直接弹审批；新增「待办」页，到点手机横幅提醒，可标完成、稍后提醒、新建；记忆待确认和 AI 整理建议也能在手机上处理（需桌面端 v6.7.1），详见 [移动端版本历史](#移动端版本历史)。
 
 **🔐 签名提示**：v0.3.5 之前所有版本都是 CI 临时 debug 签名，与 v0.3.6+ 的稳定 release keystore 不一致——
 **仍在 v0.1.0 ~ v0.3.5 的用户首次升级到 v0.4.0 必须卸载旧版重装一次**（一次性）；v0.3.6 及之后的用户可直接 OTA 覆盖升级，不受影响。
@@ -132,6 +132,22 @@ sudo xattr -rd com.apple.quarantine "/Applications/智码 AICoder.app"
 更新清单文件: [update.json](update.json)
 
 ## 移动端版本历史
+
+### mobile-v1.1.0 (2026-12-12)
+
+手机审批全面上线，不用切回电脑也能批：
+
+**新功能**
+
+- **通知栏审批** — 远程 AI、Sigil、Reeve 的待审批推到手机通知栏，按钮直接允许 / 拒绝，点标题看详情；需在电脑端「设置 → 远程 MCP」开启「允许手机审批」
+- **悬浮窗审批** — 正在用别的 App 时弹出悬浮卡片审批，不用切出去
+- **App 内审批 Sigil / Reeve** — 审批提醒带响铃和震动；Reeve 极高危操作验指纹后允许
+- **后台常驻** — 「我的」→「后台常驻」一个开关同时管保活和通知栏审批
+- **审批设置向导** — 引导开启通知、悬浮窗和后台权限（含小米 HyperOS 悬浮通知）
+
+**问题修复**
+
+- **锁屏 / 解锁 / 小米权限 / 指纹重试** — 真机测试发现的问题一并修好；锁屏状态下不能审批
 
 ### mobile-v1.0.0 (2026-12-09)
 
@@ -358,6 +374,25 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.7.3 (2026-12-12)
+
+编译根目录、手机审批、开机自启一批更新：
+
+**新功能**
+
+- **编译根目录** — 设置里可把各项目（Rust / CMake）的编译产物统一放到一个盘的目录下，每个项目、每个 worktree 单独一份；没开时在编译相关场景主动提示一键开启
+- **DeepSeek Harness 一键接入**
+- **手机审批** — 移动伴侣可在通知栏、App 内和悬浮窗里审批 Sigil / Reeve 的待审批，带响铃震动提醒和后台保活；Reeve 极高危操作需验指纹
+- **开机自启动** — 通用设置新增开关，可选「自启时收进托盘」
+- **快捷工具条** — 记住开关状态，重启后自动恢复；左侧闪电换成「打开剪贴板里的路径」
+- **模型** — 预设加入 GPT-6.3 Astra 与 persistent 推理强度，补齐各厂商新模型
+
+**问题修复**
+
+- **会话结束的记忆提示** — Codex / 反重力会话也会提示，不再只有 Claude Code
+- **远程转接找不到工具** — 先刷新工具清单再调用
+- **远程操作悬浮窗** — 展开高度调整为刚好放下 4 行
 
 ### v6.7.2 (2026-12-11)
 
