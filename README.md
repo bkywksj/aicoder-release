@@ -85,17 +85,17 @@
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
 > 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.3_amd64.deb` 自动解依赖。
 
-### 移动端伴侣 · v1.1.0
+### 移动端伴侣 · v1.2.0
 
 > Android 侧载分发，需要在系统设置中允许「未知来源安装」。iOS 暂未发布。
-> 移动端版本号与桌面端独立维护：移动端 v1.1.0。
+> 移动端版本号与桌面端独立维护：移动端 v1.2.0。
 
 | 平台 | 下载链接 | 用途 |
 |------|---------|------|
-| Android APK | [AICoder-mobile-v1.1.0.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.1.0/AICoder-mobile-v1.1.0.apk) | 用户直接安装 |
-| Android AAB | [AICoder-mobile-v1.1.0.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.1.0/AICoder-mobile-v1.1.0.aab) | Google Play 上架用（暂存档） |
+| Android APK | [AICoder-mobile-v1.2.0.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.2.0/AICoder-mobile-v1.2.0.apk) | 用户直接安装 |
+| Android AAB | [AICoder-mobile-v1.2.0.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.2.0/AICoder-mobile-v1.2.0.aab) | Google Play 上架用（暂存档） |
 
-**v1.1.0 — 在手机上处理审批、待办和记忆**：远程 AI 要访问信任目录外的路径时手机直接弹审批；新增「待办」页，到点手机横幅提醒，可标完成、稍后提醒、新建；记忆待确认和 AI 整理建议也能在手机上处理（需桌面端 v6.7.1），详见 [移动端版本历史](#移动端版本历史)。
+**v1.2.0 — 手机审批更通用、更不打扰**：接入了手机审批的电脑软件自动发现、配对后都能在手机上批；修复小米上审批通知与悬浮窗 / App 内面板重叠，详见 [移动端版本历史](#移动端版本历史)。
 
 **🔐 签名提示**：v0.3.5 之前所有版本都是 CI 临时 debug 签名，与 v0.3.6+ 的稳定 release keystore 不一致——
 **仍在 v0.1.0 ~ v0.3.5 的用户首次升级到 v0.4.0 必须卸载旧版重装一次**（一次性）；v0.3.6 及之后的用户可直接 OTA 覆盖升级，不受影响。
@@ -132,6 +132,19 @@ sudo xattr -rd com.apple.quarantine "/Applications/智码 AICoder.app"
 更新清单文件: [update.json](update.json)
 
 ## 移动端版本历史
+
+### mobile-v1.2.0 (2026-12-13)
+
+手机审批更通用、更不打扰：
+
+**新功能**
+
+- **手机审批通用协议** — 电脑上接入了手机审批的软件（Sigil / Reeve / AgileShot 等）会被自动发现，配对后都能在手机上审批（需桌面端支持通用协议的版本）
+- **电脑名显示** — 配对后电脑条目默认用电脑主机名，常驻通知显示「已连接电脑「XX」」
+
+**问题修复**
+
+- **审批提示重叠** — 小米 HyperOS 上悬浮窗或 App 内审批面板显示时，不再同时从顶部弹通知挡住按钮；锁屏解锁后也不会残留顶部提示
 
 ### mobile-v1.1.0 (2026-12-12)
 
