@@ -85,17 +85,17 @@
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
 > 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.3_amd64.deb` 自动解依赖。
 
-### 移动端伴侣 · v1.2.1
+### 移动端伴侣 · v1.3.0
 
 > Android 侧载分发，需要在系统设置中允许「未知来源安装」。iOS 暂未发布。
-> 移动端版本号与桌面端独立维护：移动端 v1.2.1。
+> 移动端版本号与桌面端独立维护：移动端 v1.3.0。
 
 | 平台 | 下载链接 | 用途 |
 |------|---------|------|
-| Android APK | [AICoder-mobile-v1.2.1.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.2.1/AICoder-mobile-v1.2.1.apk) | 用户直接安装 |
-| Android AAB | [AICoder-mobile-v1.2.1.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.2.1/AICoder-mobile-v1.2.1.aab) | Google Play 上架用（暂存档） |
+| Android APK | [AICoder-mobile-v1.3.0.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.0/AICoder-mobile-v1.3.0.apk) | 用户直接安装 |
+| Android AAB | [AICoder-mobile-v1.3.0.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.0/AICoder-mobile-v1.3.0.aab) | Google Play 上架用（暂存档） |
 
-**v1.2.1 — 通知更简洁、电脑名显示正确**：常驻通知精简为一行，旧配对显示成手机名的问题已修，详见 [移动端版本历史](#移动端版本历史)。
+**v1.3.0 — 手机 ↔ 电脑互传、审批弹窗更可靠**：分享菜单一键发到电脑，电脑也能发到手机；修复解锁后审批偶尔不弹，详见 [移动端版本历史](#移动端版本历史)。
 
 **🔐 签名提示**：v0.3.5 之前所有版本都是 CI 临时 debug 签名，与 v0.3.6+ 的稳定 release keystore 不一致——
 **仍在 v0.1.0 ~ v0.3.5 的用户首次升级到 v0.4.0 必须卸载旧版重装一次**（一次性）；v0.3.6 及之后的用户可直接 OTA 覆盖升级，不受影响。
@@ -132,6 +132,20 @@ sudo xattr -rd com.apple.quarantine "/Applications/智码 AICoder.app"
 更新清单文件: [update.json](update.json)
 
 ## 移动端版本历史
+
+### mobile-v1.3.0 (2026-12-16)
+
+手机和电脑互传文件，审批弹窗更可靠：
+
+**新功能**
+
+- **手机 ↔ 电脑互传** — 系统分享菜单选「智码 → 发到电脑」，文件、多个文件、文字都能发；常驻通知加了「发最新截图」
+- **接收电脑发来的** — 文件存到「下载/智码接收」，文字自动进剪贴板（需桌面端新版）
+
+**问题修复**
+
+- **解锁后审批** — 修复偶尔只弹系统通知、或什么都不弹的问题
+- **弹窗风格** — 系统弹窗全部换成 App 风格；修复重命名电脑不生效，改名后常驻通知跟着换
 
 ### mobile-v1.2.1 (2026-12-13)
 
