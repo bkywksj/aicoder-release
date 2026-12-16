@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.7.4
+### 最新版本: v6.7.5
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.7.4_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.4/AICoder_6.7.4_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.7.4_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.4/AICoder_6.7.4_aarch64.dmg) |
-| macOS Intel | [AICoder_6.7.4_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.4/AICoder_6.7.4_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.4_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.4/AICoder_6.7.4_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.4_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.4/AICoder_6.7.4_amd64.AppImage) |
+| Windows x64 | [AICoder_6.7.5_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.7.5_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_aarch64.dmg) |
+| macOS Intel | [AICoder_6.7.5_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.5_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.5_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.4_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.5_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.2
 
@@ -428,6 +428,20 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.7.5 (2026-12-16)
+
+远程审批与代理一批更新：
+
+**新功能**
+
+- **远程 MCP 安全加固** — 密钥连续输错 10 次锁定 5 分钟，单个来源每分钟最多 300 次请求；出现失败时右下角弹提醒，列出来源和次数；设置里可打开「只接受 HTTPS」，并显示最近一次连接是否经过 HTTPS
+- **远程审批看清危险命令** — 审批弹窗显示危险段里变量的实际值（如 `rm -rf $L` 里的 `$L`），看不出来的标红提示；完整命令默认展开（需手机端 mobile-v1.3.2 才会在手机上显示）
+
+**问题修复**
+
+- **Claude 中转站直连** — 中转站档案标了直连时完全直连，不再回落全局代理（代理没开时会连接被拒）
+- **代理检测** — 超时从 6 秒放宽到 15 秒，失败时说明原因（超时、端口填成 SOCKS 端口等）
 
 ### v6.7.4 (2026-12-16)
 
