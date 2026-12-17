@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.7.5
+### 最新版本: v6.7.6
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.7.5_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.7.5_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_aarch64.dmg) |
-| macOS Intel | [AICoder_6.7.5_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.5_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.5_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.5/AICoder_6.7.5_amd64.AppImage) |
+| Windows x64 | [AICoder_6.7.6_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.7.6_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_aarch64.dmg) |
+| macOS Intel | [AICoder_6.7.6_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.6_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.6_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.5_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.6_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.3
 
@@ -436,6 +436,19 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.7.6 (2026-12-17)
+
+快捷工具条与手机互传小修：
+
+**问题修复**
+
+- **快捷工具条** — 位置和开关状态按实例分开保存，多开实例不再各自恢复一条叠在一起；修复关掉再打开后拖不动
+- **手机互传** — 卡片缩略图悬停光标改回箭头
+
+**调整**
+
+- **移除「交接到智码」** — 撤下 v6.7.4 加入的 claude.ai 对话导入功能
 
 ### v6.7.5 (2026-12-16)
 
