@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.7.6
+### 最新版本: v6.7.7
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.7.6_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.7.6_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_aarch64.dmg) |
-| macOS Intel | [AICoder_6.7.6_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.6_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.6_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.6/AICoder_6.7.6_amd64.AppImage) |
+| Windows x64 | [AICoder_6.7.7_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.7.7_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_aarch64.dmg) |
+| macOS Intel | [AICoder_6.7.7_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.7_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.7_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.6_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.7_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.3
 
@@ -436,6 +436,26 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.7.7 (2026-12-17)
+
+macOS 体验与 Antigravity 一批修复：
+
+**新功能**
+
+- **Antigravity 定制预算估算** — 额度面板和开会话前的检查会估算 MCP 工具、技能占用的「定制预算」token；智码自身的元工具标为始终加载，不会被预算挤掉
+
+**问题修复**
+
+- **Antigravity 登录（Mac）** — 兼容 agy 1.5 的文件式登录凭据，修复 Mac 上显示未登录；钥匙串被锁时操作加 10 秒超时，不再卡死切号和额度监控
+- **Antigravity 额度** — agy 登录没存成档案或档案没有邮箱时，额度不再整家不显示
+- **Antigravity 会话** — 修复新建会话输入框出现 `[?2027;0$y` 乱码
+- **macOS 中文输入法** — 修复按 Shift 输入的全角标点（？！：）打不出来
+- **macOS 输入框** — 关闭自动纠正与首字母大写
+- **macOS 图标** — 按 Apple 图标网格四周留边，和系统其它应用大小一致
+- **安装提示（Mac）** — Antigravity / Grok 的安装命令不再显示成 Windows 的 irm
+- **推荐码（Mac）** — 改从已挂载的安装包路径读取
+- **Codex** — 打开已有会话时也清掉漏进输入框的颜色应答
 
 ### v6.7.6 (2026-12-17)
 
