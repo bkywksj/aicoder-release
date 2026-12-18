@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.7.7
+### 最新版本: v6.7.8
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.7.7_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.7.7_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_aarch64.dmg) |
-| macOS Intel | [AICoder_6.7.7_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.7_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.7_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.7/AICoder_6.7.7_amd64.AppImage) |
+| Windows x64 | [AICoder_6.7.8_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.7.8_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_aarch64.dmg) |
+| macOS Intel | [AICoder_6.7.8_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.8_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.8_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.7_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.8_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.3
 
@@ -436,6 +436,16 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.7.8 (2026-12-18)
+
+Antigravity 与环境检测修复：
+
+**问题修复**
+
+- **Antigravity 登录（Mac）** — 适配 agy 1.6 的两个登录槽，添加新账号时不再直接带着旧账号登录进去
+- **npm 自定义全局目录** — 全局目录不在 PATH 时，装好的 CLI 也能检测到；提示里可一键把该目录加进 PATH，新开会话自动带上新 PATH
+- **禁用 GPU 启动** — 改为追加 --disable-gpu，不再覆盖 WebView2 启动参数，修复内置浏览器调试口连不上
 
 ### v6.7.7 (2026-12-17)
 
