@@ -85,17 +85,17 @@
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
 > 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.8_amd64.deb` 自动解依赖。
 
-### 移动端伴侣 · v1.3.3
+### 移动端伴侣 · v1.3.4
 
 > Android 侧载分发，需要在系统设置中允许「未知来源安装」。iOS 暂未发布。
-> 移动端版本号与桌面端独立维护：移动端 v1.3.3。
+> 移动端版本号与桌面端独立维护：移动端 v1.3.4。
 
 | 平台 | 下载链接 | 用途 |
 |------|---------|------|
-| Android APK | [AICoder-mobile-v1.3.3.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.3/AICoder-mobile-v1.3.3.apk) | 用户直接安装 |
-| Android AAB | [AICoder-mobile-v1.3.3.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.3/AICoder-mobile-v1.3.3.aab) | Google Play 上架用（暂存档） |
+| Android APK | [AICoder-mobile-v1.3.4.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.4/AICoder-mobile-v1.3.4.apk) | 用户直接安装 |
+| Android AAB | [AICoder-mobile-v1.3.4.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.4/AICoder-mobile-v1.3.4.aab) | Google Play 上架用（暂存档） |
 
-**v1.3.3 — 互传提醒**：电脑「发到手机」的内容改为顶部悬浮通知并响铃，详见 [移动端版本历史](#移动端版本历史)。
+**v1.3.4 — 发到电脑弹窗新样式**：「发到电脑」弹窗改成和 App 一致的深色底部卡片，详见 [移动端版本历史](#移动端版本历史)。
 
 **🔐 签名提示**：v0.3.5 之前所有版本都是 CI 临时 debug 签名，与 v0.3.6+ 的稳定 release keystore 不一致——
 **仍在 v0.1.0 ~ v0.3.5 的用户首次升级到 v0.4.0 必须卸载旧版重装一次**（一次性）；v0.3.6 及之后的用户可直接 OTA 覆盖升级，不受影响。
@@ -132,6 +132,14 @@ sudo xattr -rd com.apple.quarantine "/Applications/智码 AICoder.app"
 更新清单文件: [update.json](update.json)
 
 ## 移动端版本历史
+
+### mobile-v1.3.4 (2026-12-18)
+
+「发到电脑」弹窗换新样式：
+
+**改进**
+
+- **发到电脑弹窗** — 改成和 App 一致的深色底部卡片
 
 ### mobile-v1.3.3 (2026-12-17)
 
