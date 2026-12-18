@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.7.8
+### 最新版本: v6.7.9
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.7.8_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.7.8_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_aarch64.dmg) |
-| macOS Intel | [AICoder_6.7.8_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.8_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.8_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.8/AICoder_6.7.8_amd64.AppImage) |
+| Windows x64 | [AICoder_6.7.9_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.9/AICoder_6.7.9_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.7.9_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.9/AICoder_6.7.9_aarch64.dmg) |
+| macOS Intel | [AICoder_6.7.9_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.9/AICoder_6.7.9_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.7.9_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.9/AICoder_6.7.9_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.7.9_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.7.9/AICoder_6.7.9_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.8_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.7.9_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.4
 
@@ -444,6 +444,27 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.7.9 (2026-12-18)
+
+任务、反重力与手机互传改进：
+
+**新功能**
+
+- **Java 任务选 JDK** — 按项目自动选择 JDK，任务右键可手动切换；JDK 8 也能像 IDEA 一样启动，扫描时顺着已找到的 JDK 找同目录其它版本并排除 JRE
+- **任务列表拖拽排序** — 侧边栏任务列表可拖拽调整顺序
+- **反重力会话右键** — 补齐压缩会话、导出 HTML、克隆会话、查看摘要、查看文件变更
+- **手机互传** — 托盘拆成「发到手机」和「收件箱」，收件箱单击复制、双击打开，看图可前后翻
+- **地区限制提示** — 终端检测到服务端按地区拒绝时给一条中性提示
+
+**问题修复**
+
+- **反重力登录（Mac）** — 认 agy 1.6 独立 CLI 的登录文件，添加新账号登录后能正常出现「保存」，不再带着旧账号
+- **Mac 标题栏** — 主窗口顶上不再多出一条系统标题栏
+- **Git 仓库识别** — 不再往上找到盘根或主目录的仓库，避免把整个盘当成未提交代码
+- **互传卡片位置** — 跟随主窗口所在屏幕，主窗口最小化时不再跑到主屏
+- **快捷工具条** — 打开路径小窗不再先闪黑框、不再盖住工具条
+- **任务标签提示** — 悬浮提示里的命令最多显示 3 行
 
 ### v6.7.8 (2026-12-18)
 
