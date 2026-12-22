@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.8.2
+### 最新版本: v6.8.4
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.8.2_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.2/AICoder_6.8.2_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.8.2_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.2/AICoder_6.8.2_aarch64.dmg) |
-| macOS Intel | [AICoder_6.8.2_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.2/AICoder_6.8.2_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.8.2_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.2/AICoder_6.8.2_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.8.2_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.2/AICoder_6.8.2_amd64.AppImage) |
+| Windows x64 | [AICoder_6.8.4_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.8.4_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_aarch64.dmg) |
+| macOS Intel | [AICoder_6.8.4_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.8.4_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.8.4_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.2_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.4_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.4
 
@@ -444,6 +444,31 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.8.4 (2026-12-22)
+
+网页端 AI 可派活给本机 CLI，接入 Claude Opus 5.6 / Sonnet 5.6：
+
+**新功能**
+
+- **网页端 AI 派活给本机 CLI** — 网页端 AI（如 claude.ai）接入智码后，可以按你的要求在智码里开一个新标签，让 Codex / Gemini 等 CLI 执行任务，等它跑完取回结果，也能继续追加指令；同时最多 3 个在跑
+- **只在你点名时才派** — 你说了「用 Codex 做」这类话才会派，每个对话第一次派活会弹窗显示你的原话请你确认；派之前先检查那家 CLI 装没装、有没有登录或配置档案，没配好会直接说明怎么配
+- **派给 Claude Code 默认关闭** — 需要时在 设置 → 远程接入 打开「允许远程 AI 派活给 Claude Code」
+- **SSH 会话里的服务器路径可以点** — 回答里写到的服务器文件点一下就下载到本机临时目录并用默认程序打开，目录则在右侧「远程文件」面板里定位
+- **新模型** — 模型列表新增 Claude Opus 5.6 / Sonnet 5.6，用量统计同步支持计价；需要 Claude Code 2.1.354 或更高版本
+
+**改进**
+
+- **用量统计按小版本分行** — 5.6、5.5 各自单独一行，不再并进「Opus 5」「Sonnet 5」
+- **Sonnet 5.5 缓存读价** — 按官方现价 $0.10 / 百万 token 计算（原为 $0.20）
+
+**问题修复**
+
+- **SSH 会话不再被内存清理关掉** — 自动清理看的是本机内存，而 SSH 会话跑在服务器上，关了也省不出多少；现在内存紧张时只关本地会话
+- **自动关闭不影响服务器** — 标签被自动关掉时，服务器上的 AI 继续运行，重新打开就能接上；只有你亲手关的标签才会在闲置后结束
+- **有后台任务的会话不回收** — 服务器上的 AI 还在等构建、跑脚本时，不再因为终端没输出被当成闲置
+- **后台会话保留更久** — 服务器上没开标签的会话较多时，至少闲置 6 小时才会清理（原为 10 分钟）
+- **内存提示更清楚** — 右下角的内存百分比标明是本机内存；「清理空闲会话」不再默认勾选 SSH 会话
 
 ### v6.8.2 (2026-12-20)
 
