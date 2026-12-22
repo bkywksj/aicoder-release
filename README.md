@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.8.4
+### 最新版本: v6.8.5
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.8.4_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.8.4_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_aarch64.dmg) |
-| macOS Intel | [AICoder_6.8.4_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.8.4_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.8.4_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.4/AICoder_6.8.4_amd64.AppImage) |
+| Windows x64 | [AICoder_6.8.5_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.8.5_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_aarch64.dmg) |
+| macOS Intel | [AICoder_6.8.5_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.8.5_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.8.5_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.4_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.5_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.5
 
@@ -458,6 +458,28 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.8.5 (2026-12-22)
+
+SSH 远程打字更跟手，内置浏览器支持弹窗式第三方登录：
+
+**新功能**
+
+- **内置浏览器支持弹窗登录（Windows）** — 用 GitHub、谷歌等账号登录网站时，登录页会开成真正的小窗口，登录后自动关闭并把结果传回原网页，不再停在空白页
+- **右下角内存跟随工作区** — 切到 SSH 工作区时显示服务器的内存，点开能看到服务器上各会话占多少
+
+**改进**
+
+- **远程打字更跟手** — 每个远程终端单独用一条 SSH 连接，互不拖慢
+- **切回窗口就能打字** — 从别的软件切回来约 0.1 秒就恢复键盘焦点，减少丢字
+- **SSH 粘贴图片直接上传服务器** — 服务器上的 AI 能直接看到图；其它文件仍由 AI 通过智码读取
+- **内存面板按任务分行** — 从命令行启动的任务显示成「项目 · 任务」，如 `my-app · vite`，不再全并成一行 `sh`，可以单独结束
+
+**问题修复**
+
+- **会话较多时远程打字卡顿** — 服务器的连接名额用满时自动换新连接
+- **断线提示更清楚** — 说明重新接入前打的字不会发送
+- **远程调用记录保留 24 小时** — 智码重启后也能查回之前的执行结果；转接的截图直接给 AI 看图
 
 ### v6.8.4 (2026-12-22)
 
