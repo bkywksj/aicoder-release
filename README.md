@@ -85,17 +85,17 @@
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
 > 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.5_amd64.deb` 自动解依赖。
 
-### 移动端伴侣 · v1.3.5
+### 移动端伴侣 · v1.3.6
 
 > Android 侧载分发，需要在系统设置中允许「未知来源安装」。iOS 暂未发布。
-> 移动端版本号与桌面端独立维护：移动端 v1.3.5。
+> 移动端版本号与桌面端独立维护：移动端 v1.3.6。
 
 | 平台 | 下载链接 | 用途 |
 |------|---------|------|
-| Android APK | [AICoder-mobile-v1.3.5.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.5/AICoder-mobile-v1.3.5.apk) | 用户直接安装 |
-| Android AAB | [AICoder-mobile-v1.3.5.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.5/AICoder-mobile-v1.3.5.aab) | Google Play 上架用（暂存档） |
+| Android APK | [AICoder-mobile-v1.3.6.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.6/AICoder-mobile-v1.3.6.apk) | 用户直接安装 |
+| Android AAB | [AICoder-mobile-v1.3.6.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.6/AICoder-mobile-v1.3.6.aab) | Google Play 上架用（暂存档） |
 
-**v1.3.5 — App 内更新**：以后发现新版可以直接在 App 里下载安装，不再跳浏览器，详见 [移动端版本历史](#移动端版本历史)。
+**v1.3.6 — SSH 会话打开更快**：长会话先显示最近一段，往上翻不再跳回底部，详见 [移动端版本历史](#移动端版本历史)。
 
 **🔐 签名提示**：v0.3.5 之前所有版本都是 CI 临时 debug 签名，与 v0.3.6+ 的稳定 release keystore 不一致——
 **仍在 v0.1.0 ~ v0.3.5 的用户首次升级到 v0.4.0 必须卸载旧版重装一次**（一次性）；v0.3.6 及之后的用户可直接 OTA 覆盖升级，不受影响。
@@ -132,6 +132,30 @@ sudo xattr -rd com.apple.quarantine "/Applications/智码 AICoder.app"
 更新清单文件: [update.json](update.json)
 
 ## 移动端版本历史
+
+### mobile-v1.3.6 (2026-12-24)
+
+SSH 会话打开更快，往上翻不再跳回底部：
+
+**新功能**
+
+- **看得到所在目录** — 会话标题下方显示目录名，SSH 会话前面带主机名，点一下看完整路径
+- **回到底部按钮** — 往上翻时出现，来了新内容会提示
+
+**改进**
+
+- **SSH 长会话打开更快** — 先显示最近一段，更早的在后台补；内容没变化时不再重复下载
+
+**问题修复**
+
+- **往上翻时自动跳回底部** — 只有停在底部时才跟随新内容
+- **返回键** — 弹窗开着时先关弹窗，不再退出页面、留下弹窗
+- **SSH 会话的 API 档案** — 按服务器列出和切换，不再误改电脑本机的档案
+
+**说明**
+
+- SSH 会话相关的改进需要电脑端升级到 v6.8.6
+- 1.3.5 用户可以直接在 App 里更新；1.3.4 或更早版本要用浏览器下载安装
 
 ### mobile-v1.3.5 (2026-12-22)
 
