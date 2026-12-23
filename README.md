@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.8.5
+### 最新版本: v6.8.6
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.8.5_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.8.5_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_aarch64.dmg) |
-| macOS Intel | [AICoder_6.8.5_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.8.5_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.8.5_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.5/AICoder_6.8.5_amd64.AppImage) |
+| Windows x64 | [AICoder_6.8.6_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.6/AICoder_6.8.6_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.8.6_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.6/AICoder_6.8.6_aarch64.dmg) |
+| macOS Intel | [AICoder_6.8.6_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.6/AICoder_6.8.6_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.8.6_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.6/AICoder_6.8.6_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.8.6_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.6/AICoder_6.8.6_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.5_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.6_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.6
 
@@ -482,6 +482,33 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.8.6 (2026-12-24)
+
+慢线路上恢复 SSH 会话更稳，电脑内存紧张时不再卡死：
+
+**新功能**
+
+- **线路卡顿有提示** — SSH 会话按键后迟迟没有回音时会提示「线路卡顿」，可以点「重新接入」，不会结束服务器上的会话
+- **编译自动排队** — 网页端 AI 同时发起多个编译、测试、打包时自动排队，内存不够先等，避免把电脑拖垮
+- **快捷短语加「中文回答」** — 在「继续」的下拉里，AI 突然用英文回答时点一下就行
+
+**改进**
+
+- **恢复 SSH 会话更快更稳** — 服务器上还在跑的会话直接接回；上次在用的排最前，一个有内容了再开下一个
+- **长会话也能看历史** — 几十到几百 MB 的 SSH 会话先显示最近一段，更早的在后台补
+- **内存显示** — SSH 工作区同时显示本机和服务器的内存，快用完时变黄、变红
+- **远程 AI 操作小窗** — 改矮并贴住任务栏，少挡内容
+- **内置浏览器** — 如实显示为 Edge，网页里不再看得到内嵌浏览器的标记；你自己打开的标签，网页弹出的「确定 / 取消」由你来点，不再被自动应答（Windows）
+- **远程接入** — 能识别 `.claude/project-skills` 里的项目技能；工具很多时先给精简清单；应用自己关掉了调试口时马上说明原因，不再白等
+
+**问题修复**
+
+- **内存见底时卡死** — 审批窗弹不出来时改用系统确认框；界面长时间没响应会自动重启
+- **小屏上「还原」又变回最大化** — 屏幕较小时（如 1440×900）还原后窗口会缩小并居中
+- **SSH 工作区启动本机任务报错** — 不再提示「任务终端未在预期时间内就绪」
+- **启动任务启动错** — 打包、测试这类命令不再被换成不相干的旧任务
+- **语音润色与建议生成** — 百炼预设换成 qwen3.8-flash（qwen-plus 将于 2027-03-01 停服）。已保存的配置不会自动改，仍在用 qwen-plus 的请重新选一次预设
 
 ### v6.8.5 (2026-12-22)
 
