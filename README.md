@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.8.7
+### 最新版本: v6.8.9
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.8.7_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.7/AICoder_6.8.7_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.8.7_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.7/AICoder_6.8.7_aarch64.dmg) |
-| macOS Intel | [AICoder_6.8.7_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.7/AICoder_6.8.7_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.8.7_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.7/AICoder_6.8.7_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.8.7_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.7/AICoder_6.8.7_amd64.AppImage) |
+| Windows x64 | [AICoder_6.8.9_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.9/AICoder_6.8.9_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.8.9_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.9/AICoder_6.8.9_aarch64.dmg) |
+| macOS Intel | [AICoder_6.8.9_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.9/AICoder_6.8.9_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.8.9_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.9/AICoder_6.8.9_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.8.9_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.8.9/AICoder_6.8.9_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.7_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.8.9_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.8
 
@@ -505,6 +505,28 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.8.9 (2026-12-25)
+
+右下角提醒换成可以直接操作的弹窗，手机给 SSH 会话发消息更快更稳：
+
+**新功能**
+
+- **可操作的提醒弹窗** — 会话答完或出错时，在右下角弹窗里直接查看、回复、复制，回复可选快捷短语；也可以让某个会话不再提醒，或 1 小时内不提醒
+- **手机上看得到「回答完毕」** — 会话答完后，手机会话列表用黄色标出「回答完毕」，在手机或电脑上看过后消失（手机 App 需升级到 v1.3.8）
+
+**改进**
+
+- **手机发消息更快** — 给已打开的会话发消息不再等几秒，SSH 会话的回答也更新得更及时
+- **`/btw` 回答可以滚动** — 回答超过一屏时，把鼠标放在面板上滚动滚轮就能翻页
+- **关于页的推荐应用** — 补上 AgileCast、StoryLoom 和 AI 标书工作站
+
+**问题修复**
+
+- **SSH 断线后手机发消息失败** — 会话的 SSH 连接断开后从手机发消息，会自动重连再发出，不再提示「发送失败」
+- **手机消息被面板吃掉** — 终端里开着 `/usage`、`/config` 这类面板时，会先自动关掉再发送；遇到权限确认等选项框会提示先选择
+- **内置浏览器点击偏位** — 手机画幅缩小显示时，AI 点击和触摸会落在正确的位置；触摸操作不再报 TouchStart 错误
+- **侧边栏按钮提示被遮挡** — 目录折叠等靠左按钮的悬停提示能完整显示
 
 ### v6.8.7 (2026-12-24)
 
