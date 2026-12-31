@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.9.0
+### 最新版本: v6.9.1
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,16 +74,16 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.9.0_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.0/AICoder_6.9.0_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.9.0_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.0/AICoder_6.9.0_aarch64.dmg) |
-| macOS Intel | [AICoder_6.9.0_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.0/AICoder_6.9.0_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.9.0_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.0/AICoder_6.9.0_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.9.0_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.0/AICoder_6.9.0_amd64.AppImage) |
+| Windows x64 | [AICoder_6.9.1_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.9.1_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_aarch64.dmg) |
+| macOS Intel | [AICoder_6.9.1_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.9.1_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.9.1_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.9.0_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.9.1_amd64.deb` 自动解依赖。
 
 ### 移动端伴侣 · v1.3.8
 
@@ -505,6 +505,33 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.9.1 (2026-12-31)
+
+远程主机上的 Claude 账号不再经过本机网络，SSH 会话更稳；监控中心能看出哪些会话答完了还没看：
+
+**新功能**
+
+- **远程目录关联本地项目** — SSH 会话可以关联本机上的项目，底部改动数和工作区改看本地那份，AI 也直接知道代码在哪
+- **SSH 上传显示进度** — 往 SSH 会话粘贴或拖入文件时显示上传进度，可以取消
+- **监控中心标出「已答完待查看」** — 会话卡片支持右键改名、关闭；层级列表可以拖动排序
+- **检测出口** — 远程主机卡片上可以对比本机、内置浏览器和主机的出口 IP
+
+**改进**
+
+- **远程 Claude 账号与本机隔离** — 登录、切换和凭据都留在对应主机，本机不再替它查额度、拉模型。以前保存的远程账号，除主机上正在登录的那个外，需要重新登录一次
+- **远程链接先确认再打开** — 远程终端里的链接不再自动预览，打开前会提示使用本机网络；登录链接只能复制
+- **链接预览走代理** — 智码里设置了代理时，本地终端的链接预览也走这个代理
+- **额度通知更清楚** — 首行写明是哪家工具、哪个额度窗口
+
+**问题修复**
+
+- **SSH 频繁换连接** — 不再频繁重连，换连接时 MCP 不再跟着断开
+- **SSH 会话显示本机额度** — 不再把本机账号的额度当成远程的
+- **SSH 会话里 Ctrl+拖动** — 恢复为选中文字，不再冒出小窗口
+- **Codex 切换档案后要重新登录** — 切换前先保存续期过的登录信息，切回来可以直接用
+- **Codex 输入框出现乱码** — 改善后台恢复的会话切过去时，输入框里混入乱码的情况
+- **火山方舟等接口测试失败** — Base URL 已写到 `/v3`、`/v4` 时不再多拼 `/v1`，可以测试和获取模型
 
 ### v6.9.0 (2026-12-29)
 
