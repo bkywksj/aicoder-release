@@ -66,7 +66,7 @@
 
 ## 下载安装
 
-### 最新版本: v6.9.1
+### 最新版本: v6.9.2
 
 > 🔐 **本版本 Windows 安装包已正规 EV 代码签名**，消除 Windows 智能应用控制的「未验证开发者」提示。
 > 🍎 **macOS 安装包已 Developer ID 签名并通过 Apple 公证**，双架构均为 Accepted。
@@ -74,28 +74,28 @@
 
 | 平台 | 下载链接 |
 |------|---------|
-| Windows x64 | [AICoder_6.9.1_x64-setup.exe](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_x64-setup.exe) |
-| macOS Apple Silicon | [AICoder_6.9.1_aarch64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_aarch64.dmg) |
-| macOS Intel | [AICoder_6.9.1_x64.dmg](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_x64.dmg) |
-| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.9.1_amd64.deb](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_amd64.deb) |
-| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.9.1_amd64.AppImage](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder/releases/v6.9.1/AICoder_6.9.1_amd64.AppImage) |
+| Windows x64 | [AICoder_6.9.2_x64-setup.exe](https://dl.ruoyi.plus/aicoder/releases/v6.9.2/AICoder_6.9.2_x64-setup.exe) |
+| macOS Apple Silicon | [AICoder_6.9.2_aarch64.dmg](https://dl.ruoyi.plus/aicoder/releases/v6.9.2/AICoder_6.9.2_aarch64.dmg) |
+| macOS Intel | [AICoder_6.9.2_x64.dmg](https://dl.ruoyi.plus/aicoder/releases/v6.9.2/AICoder_6.9.2_x64.dmg) |
+| Linux Debian/Ubuntu ⭐ **推荐** | [AICoder_6.9.2_amd64.deb](https://dl.ruoyi.plus/aicoder/releases/v6.9.2/AICoder_6.9.2_amd64.deb) |
+| Linux AppImage（仅 22.04 一带旧发行版） | [AICoder_6.9.2_amd64.AppImage](https://dl.ruoyi.plus/aicoder/releases/v6.9.2/AICoder_6.9.2_amd64.AppImage) |
 
 > 🐧 **Linux 用户请优先用 `.deb`**。AppImage 在 Ubuntu 22.04 上构建、捆绑了当时的 glib / WebKitGTK，
 > 在 **Ubuntu 24.04+ 上会因符号不匹配直接崩溃**（`WebKitNetworkProcess` 起不来 → 进程 `code=-1`）。
 > 自 v5.1.5 起 AppImage 已注入 glib 隔离修复（断开包内旧 glib 与系统新 gio 模块的混用），但**尚未在
-> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.9.1_amd64.deb` 自动解依赖。
+> 24.04 真机上逐一验证**，稳妥起见仍建议优先 `.deb`：`sudo apt install ./AICoder_6.9.2_amd64.deb` 自动解依赖。
 
-### 移动端伴侣 · v1.3.8
+### 移动端伴侣 · v1.3.9
 
 > Android 侧载分发，需要在系统设置中允许「未知来源安装」。iOS 暂未发布。
-> 移动端版本号与桌面端独立维护：移动端 v1.3.8。
+> 移动端版本号与桌面端独立维护：移动端 v1.3.9。
 
 | 平台 | 下载链接 | 用途 |
 |------|---------|------|
-| Android APK | [AICoder-mobile-v1.3.8.apk](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.8/AICoder-mobile-v1.3.8.apk) | 用户直接安装 |
-| Android AAB | [AICoder-mobile-v1.3.8.aab](https://pub-9d9e6c0cb6934fb0a0c505e3c64f39b2.r2.dev/aicoder-mobile/releases/mobile-v1.3.8/AICoder-mobile-v1.3.8.aab) | Google Play 上架用（暂存档） |
+| Android APK | [AICoder-mobile-v1.3.9.apk](https://dl.ruoyi.plus/aicoder-mobile/releases/mobile-v1.3.9/AICoder-mobile-v1.3.9.apk) | 用户直接安装 |
+| Android AAB | [AICoder-mobile-v1.3.9.aab](https://dl.ruoyi.plus/aicoder-mobile/releases/mobile-v1.3.9/AICoder-mobile-v1.3.9.aab) | Google Play 上架用（暂存档） |
 
-**v1.3.8 — SSH 断线后也能发消息**：自动重连并补发，答完了列表有「回答完毕」提示，详见 [移动端版本历史](#移动端版本历史)。
+**v1.3.9 — 答完会发系统通知**：点击通知直接进入该会话，还能一键采纳终端里的灰字建议，详见 [移动端版本历史](#移动端版本历史)。
 
 **🔐 签名提示**：v0.3.5 之前所有版本都是 CI 临时 debug 签名，与 v0.3.6+ 的稳定 release keystore 不一致——
 **仍在 v0.1.0 ~ v0.3.5 的用户首次升级到 v0.4.0 必须卸载旧版重装一次**（一次性）；v0.3.6 及之后的用户可直接 OTA 覆盖升级，不受影响。
@@ -132,6 +132,29 @@ sudo xattr -rd com.apple.quarantine "/Applications/智码 AICoder.app"
 更新清单文件: [update.json](update.json)
 
 ## 移动端版本历史
+
+### mobile-v1.3.9 (2027-01-02)
+
+会话答完会发系统通知，点一下就进入该会话：
+
+**新功能**
+
+- **回答完毕通知** — 会话答完时发系统通知，点击直接进入。App 在后台或锁屏时也能收到，需要开启「后台常驻」
+- **灰字建议** — 显示终端输入框里的灰字建议，点「采纳」填进输入框，不会自动发送
+
+**改进**
+
+- **筛选按电脑记住** — 首页的分类、主机、工具筛选按电脑分别保存，重启后恢复
+- **回复完成提醒默认开启** — 不需要时可以在「我的」里关闭
+
+**问题修复**
+
+- **草稿可能发错会话** — 从一个会话直接跳到另一个时，草稿不再带过去
+
+**说明**
+
+- 灰字建议和后台及时通知需要电脑端升级到 v6.9.2
+- 1.3.5 及以上版本可以直接在 App 里更新；更早的版本要用浏览器下载安装
 
 ### mobile-v1.3.8 (2026-12-25)
 
@@ -505,6 +528,36 @@ AI 回复完成时可以响一声提示音了：
 ---
 
 ## 版本历史
+
+### v6.9.2 (2027-01-02)
+
+工作区能看清并撤销 AI 的改动，没保存的修改不再丢；新建会话可以在独立副本里运行：
+
+**新功能**
+
+- **按会话、按轮查看 AI 改动** — 提交视图里能看到每一轮改了哪些文件，命令行改的也算。支持本机 Claude Code / Codex 终端会话，以及远程 AI 对本机 Git 项目的改动
+- **撤销一轮或单个文件** — 撤销后还能恢复；后来又改过的内容尽量保留，有冲突的文件不动并说明是哪个
+- **在独立副本里运行** — 新建会话时可选，自动建分支和目录，AI 的改动不影响主目录，做完再合并回来
+- **全项目内容搜索** — 工作区按 Ctrl+Shift+F，点结果跳到对应行（仅本机项目）
+- **对比视图选中代码发给会话** — 选中后按 Ctrl+I 或 Ctrl+U
+- **单独重置主机密钥** — 每台 SSH 接入的主机可以各自重置
+- **复制目录名** — 侧边栏目录和会话的右键菜单新增
+
+**改进**
+
+- **关闭或退出前提醒保存** — 关标签、关工作区窗口、退出或重启智码前，列出没保存的文件让你确认
+- **保存不覆盖 AI 的改动** — 文件已被 AI 或其他程序改过时，先让你选择；保存时沿用文件原来的换行格式
+- **重启后自动接回工具** — 智码重启后，远端还在运行的 Claude 会话能自动接回本机工具
+- **同名目录也能提示关联** — 本机有多个同名目录时，优先认 Git 仓库，分不清就列出来让你选
+- **远端账号打码显示** — 终端启动提示里不再显示完整邮箱
+- **远程 AI 的命令提示更清楚** — 命令被拒绝时说明是哪一段；浏览器按键支持标点
+
+**问题修复**
+
+- **切换视图丢修改** — 切到终端、AI 视图或别的标签再回来，没保存的修改还在
+- **远程会话打不开** — 会话转入 Claude 后台后，可以正常打开
+- **重复出现「新会话」** — 远程会话续写到新记录后，不再多出重复的会话
+- **工作区终端留在后台** — 关闭工作区窗口后，里面的终端一起结束
 
 ### v6.9.1 (2026-12-31)
 
